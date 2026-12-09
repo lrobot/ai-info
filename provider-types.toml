@@ -43,6 +43,7 @@ responses = "{base}/api/v3"
 anthropic = "{base}/api/anthropic"
 models    = "{base}/api/v3/models"
 supported_wires = ["anthropic", "chat", "responses"]
+default_wires   = ["anthropic", "chat", "responses"]
 
 # ── anthropic-mirror ─────────────────────────────────────────────────────
 # Providers whose OpenAI-compatible base is also their Anthropic base:
@@ -61,6 +62,20 @@ chat      = "{base}/apps/anthropic"
 anthropic = "{base}/apps/anthropic"
 models    = "{base}/compatible-mode/v1/models"
 supported_wires = ["anthropic", "chat"]
+
+# ── same-base ────────────────────────────────────────────────────────────
+# The Anthropic and OpenAI wires share one base URL verbatim; only the appended
+# operation path differs. Common for gateways that route by endpoint.
+#
+#   globalai      base=https://globalai.vip
+#   cliproxyapi   base=https://llm-proxy.jasm.top
+#   cmcc          base=https://vip.moma.cmecloud.cn
+[provider_types.same-base]
+chat      = "{base}"
+responses = "{base}/v1"
+anthropic = "{base}"
+models    = "{base}/v1/models"
+supported_wires = ["anthropic", "chat", "responses"]
 
 # ── anthropic-only ───────────────────────────────────────────────────────
 # Providers that expose Anthropic Messages and nothing else.
